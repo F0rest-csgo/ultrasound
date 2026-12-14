@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa"><title>声屿 · 离线声波聊天</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"></head>
+<body class="chat">
+<div id="boot">正在启动，若长时间无响应，请检查 JavaScript、HTTPS 和缓存。</div>
+<div class="shell">
+<div id="shade" hidden></div>
+<nav id="sidebar">
+  <div class="row"><div class="brand"><img width="40" height="40" src="icon-192.png" alt="">声屿 <small>SONORA</small></div>
+    <button class="mobile" data-i="close" id="hideMenu" aria-label="关闭侧栏"></button></div>
+  <button class="profile" data-settings><span class="avatar">·</span><span><b class="name"></b><small>本机 <span class="identifier"></span></small></span><i data-i="edit"></i></button>
+  <div class="sectionTitle">会话</div>
+  <button class="room selected" id="public"><i data-i="group"></i>公共聊天室<span class="badge" hidden id="groupBadge"></span></button>
+  <div class="row sectionTitle"><span>附近设备 <span id="count">0</span></span><button id="find" aria-label="发现设备"><i data-i="radar"></i>发现</button></div>
+  <div id="people"></div>
+  <div class="links">
+    <a href="lab.html"><i data-i="lab"></i>声学测试<i data-i="arrow"></i></a>
+    <button data-settings><i data-i="settings"></i>通信设置<i data-i="arrow"></i></button>
+    <div class="cached"><i data-i="cache"></i><span id="cache">正在检查离线资源</span></div>
+  </div>
+</nav>
+<main class="conversation">
+  <header class="row">
+    <button id="menu" class="mobile" data-i="menu" aria-label="会话与设置"></button>
+    <div class="title"><h1 id="roomTitle">公共聊天室</h1><div><i class="dot" id="live"></i><span id="phase" role="status">未开启监听</span><span class="desktop" id="rate"></span></div></div>
+    <button class="primary" id="listen"><i data-i="mic"></i><span id="listenText">开启监听</span></button>
+  </header>
+  <div class="telemetry row">
+    <button data-settings title="通信设置"><i data-i="lab"></i><span class="band"></span><span class="symbol"></span></button>
+    <span id="meter" title="载波幅度估计"><i data-i="signal"></i><span id="db">— dBFS</span></span>
+  </div>
+  <section id="stream">
+    <div id="empty">
+      <img src="plane.svg" alt="" width="300" height="178">
+      <h2 id="welcome">让声音传递消息</h2>
+      <p id="hint">在附近手机上开启监听，<br>无需网络即可通过声波聊天。</p>
+      <a href="lab.html"><i data-i="lab"></i>先测试设备兼容性<i data-i="arrow"></i></a>
+    </div>
+    <div id="messages" role="log" aria-label="聊天记录"></div>
+  </section>
+  <div class="composer">
+    <form id="compose">
+      <textarea rows="1" id="text" placeholder="输入消息…" aria-label="消息内容" maxlength="2304"></textarea>
+      <button class="primary" id="send" aria-label="发送" disabled><i data-i="send"></i><span class="desktop">发送</span></button>
+    </form>
+    <div class="row sub"><span id="privacy">仅本机保存 · 声波明文广播</span><span id="bytes">0 / 2304 B</span></div>
+  </div>
+</main></div>
+<script type="module" src="chat.js"></script></body></html>

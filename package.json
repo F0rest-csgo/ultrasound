@@ -1,0 +1,12 @@
+{
+  "name": "sonora-acoustic-chat",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "start": "node build.js --serve",
+    "test": "node --test tests/modem.test.js",
+    "test:browser": "node tests/browser.js"
+  },
+  "engines":{"node":">=22"}
+}

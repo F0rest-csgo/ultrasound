@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa"><title>声学测试 · 声屿</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"></head>
+<body class="lab">
+<div id="boot">正在启动，若长时间无响应，请检查 JavaScript、HTTPS 和缓存。</div>
+<main class="bench">
+<header class="row"><a href="./"><i data-i="back"></i> 返回聊天</a><button data-settings><i data-i="settings"></i>通信设置</button></header>
+<div class="row headline"><div><div class="eyebrow">SONORA &nbsp; / &nbsp; AUDIO LAB</div><h1>声学测试</h1></div><button class="primary" id="listen"><i data-i="mic"></i><span id="listenText">开启监听</span></button></div>
+<section class="instrument">
+  <div class="row"><b><i class="dot" id="live"></i> 实时频谱</b><small id="rate">采样率待检测</small></div>
+  <canvas id="graph" aria-label="16 至 23 kHz 实时频谱"></canvas>
+  <div class="readings"><div>峰值频率<strong id="peak">—</strong></div><div>峰值强度<strong id="power">—</strong></div><div>估算信噪比<strong id="snr">—</strong></div></div>
+  <div id="track">开启监听后查看输入设备参数</div>
+</section>
+<div class="strip row"><span class="band"></span><span class="symbol"></span><span id="amp"></span><span id="phase" role="status">待机</span></div>
+<p class="safety">请使用手机扬声器，从低音量开始。高频声可能听得见，避免靠近耳朵。切换页面会停止测试。</p>
+<div class="tools">
+<section class="card wide">
+  <h2><em>01</em> 双机扫频</h2>
+  <p>两台手机同时开启监听。接收端先点「测量」，保持安静 2 秒，出现提示后让另一台点「扫频」。交换角色再测一次。</p>
+  <div class="actions"><button class="dark" id="record">测量接收频段</button><button class="soft" id="sweep">发送扫频</button><button class="stop" hidden>停止</button></div>
+  <p id="sweepInfo" role="status">16 – 23 kHz · 间隔 250 Hz · 每档 400 ms</p>
+  <div id="result" hidden>
+    <div id="bars"></div>
+    <p>本机接收码 <b id="mask"></b> · 绿色为通过的频点</p>
+    <details><summary>查看各频点强度和信噪比</summary><div id="table"></div></details>
+    <label>输入对端接收码，计算双向交集<input id="other" maxlength="8" placeholder="8 位十六进制" autocomplete="off"></label>
+    <div class="row"><b id="recommend"></b><button class="soft" id="apply">应用频段</button></div>
+  </div>
+</section>
+<section class="card">
+  <h2><em>02</em> 单频发生器</h2>
+  <output id="freqLabel">19.00 kHz</output>
+  <input type="range" min="16000" max="23000" step="50" value="19000" id="freq" aria-label="发生器频率">
+  <div class="row"><small>16 kHz</small><small id="max">23 kHz</small></div>
+  <p>每次播放 2 秒，在另一台手机上观察频谱峰值。</p>
+  <div class="actions"><button class="dark" id="tone">播放单频</button><button class="stop" hidden>停止</button></div>
+</section>
+<section class="card">
+  <h2><em>03</em> 数据包测试</h2>
+  <p>保持参数一致，接收端先开始统计，再由对端发送一轮。等对端发完后结束统计。</p>
+  <div class="actions"><button class="dark" id="collect">开始统计</button><button class="soft" id="sendTest">发 5 包</button><button class="stop" hidden>停止</button></div>
+  <p id="progress" role="status">等待测试</p>
+  <div id="stats">有效包 —　误码率 —　丢包率 —</div>
+  <details><summary>统计口径</summary><p>每轮 5 包。丢包率按未正确收到的包数计算。误码率只对包头通过校验的测试包，比较纠错前的载荷编码位（含校验和补位）。未捕获时无误码率。</p></details>
+</section></div>
+<footer class="cached"><i data-i="cache"></i><span id="cache">正在检查离线资源</span></footer>
+</main>
+<script type="module" src="lab.js"></script></body></html>
